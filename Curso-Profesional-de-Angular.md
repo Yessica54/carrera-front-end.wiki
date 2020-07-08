@@ -166,3 +166,11 @@ req.flush(exptData);
 expect(dataResponse.length).toEqual(2);
 
 ```
+
+## Reporte con Coverage
+
+Esto ayuda a revisar que parte de codigo o flujos faltan por probar para correr ejecutar el siguiente comando
+
+```
+ng test --watch=false --codeCoverage=true
+```
