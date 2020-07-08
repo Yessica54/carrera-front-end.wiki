@@ -98,7 +98,7 @@ this.product$ = this.route.params
 Y como ahora esta variable es un observable se tiene subcriber desde el template de la siguiente forma:
 
 
-```
+```HTML
 
 <div *ngIf=(product$ | async) as product>
  {{product.name}}
