@@ -60,3 +60,48 @@ Para luego realizar las importaciones de la siguiente forma:
 ```
 import {Product} "@core/models/product.model"
 ```
+## Evitando doble subscribe
+
+Para evitar anidamientos de subscribe se usa la `switchMap de Rxjs` dentro de pipe (modifica un subcribe) esto lo hace es cambiar un subcribe por otro ejemplo:
+
+```
+this.route.params
+.pipe(
+   switchMap((params: Params)=>{
+      return this.productServices.getProduct(params.id);
+   })
+)
+.subscribe((product) =>{
+   this.product = product;
+})
+
+```
+
+Adicionalmente para reducir mas el código podemos convertir la variable `this.product` en un Observable dejando el código de la siguiente manera:
+
+
+```
+
+product$ : Observable<Product>
+
+....
+
+this.product$ = this.route.params
+.pipe(
+   switchMap((params: Params)=>{
+      return this.productServices.getProduct(params.id);
+   })
+);
+
+```
+
+Y como ahora esta variable es un observable se tiene subcriber desde el template de la siguiente forma:
+
+
+```
+
+<div *ngIf=(product$ | async) as product>
+ {{product.name}}
+<(div>
+
+```
