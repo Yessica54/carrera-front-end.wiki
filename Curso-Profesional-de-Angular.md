@@ -44,3 +44,19 @@ El patrón LIFT lleva la escalabilidad desde las buenas prácticas que Angular p
 
 * Dumb components Debe encargarse de la parte visual e interactiva, los dump components tienene de apellido .component
 * Smarti component: trae datos para mandarlos a al dump component, los smart compnents .container
+
+## Short imports con Typescript
+
+Esto es para que los imports sean mas cortos y estéticos en nuestro código, así mismo en caso de refactorizar la estructura de el codigo no hay que ir a cambiar todos los imports para esto se debe ir al `tsconfig.json` y agregar una propiedad llamada `paths` ejemplo:
+
+```
+"paths": {
+    "@core/*": ["src/app/core/*"],
+  }
+```
+
+Para luego realizar las importaciones de la siguiente forma:
+
+```
+import {Product} "@core/models/product.model"
+```
