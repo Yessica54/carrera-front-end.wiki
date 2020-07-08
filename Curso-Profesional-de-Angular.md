@@ -80,7 +80,7 @@ this.route.params
 Adicionalmente para reducir mas el código podemos convertir la variable `this.product` en un Observable dejando el código de la siguiente manera:
 
 
-```
+```JS
 
 product$ : Observable<Product>
 
