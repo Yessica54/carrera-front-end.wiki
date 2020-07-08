@@ -126,3 +126,43 @@ getRamdomUsers() : Observable<User[]>{
 ## Manejo de errores con sentry
 
 Este es un sistema en donde podemos registrar logs del sistema
+
+## Pruebas a providers y servicios HTTP
+
+En pruebas se utiliza el pratron de las 3 A por sus siglas en ingles las cuales son Arranque, Actuar, resolver ejemplo de estas pruebas son:
+
+```JS
+// arranque 
+const exptData = [{
+    id: 1,
+    title: "nombre",
+    price: 200,
+    description: "description",
+    image: "url"
+},{
+    id: 2,
+    title: "nombre2",
+    price: 200,
+    description: "description2",
+    image: "url"
+}]
+
+//actuador
+
+let dataError, dataResponse;
+
+service.getAll().subcribre((response) => {
+    dataResponse = response;
+}, error => {
+    dataError = error;
+})
+
+const req = httpTestController.expectOne('url')
+
+req.flush(exptData);
+
+//Hipotesis
+
+expect(dataResponse.length).toEqual(2);
+
+```
