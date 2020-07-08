@@ -57,14 +57,14 @@ Esto es para que los imports sean mas cortos y estéticos en nuestro código, as
 
 Para luego realizar las importaciones de la siguiente forma:
 
-```
+```JS
 import {Product} "@core/models/product.model"
 ```
 ## Evitando doble subscribe
 
 Para evitar anidamientos de subscribe se usa la `switchMap de Rxjs` dentro de pipe (modifica un subcribe) esto lo hace es cambiar un subcribe por otro ejemplo:
 
-```
+```JS
 this.route.params
 .pipe(
    switchMap((params: Params)=>{
@@ -105,3 +105,24 @@ Y como ahora esta variable es un observable se tiene subcriber desde el template
 <(div>
 
 ```
+
+## Tipado en peticiones
+
+Muchas peticiones están envueltas en meta-data o otros objectos, sin embargo desde nuestra peticiones queremos ignorar estas meta-data para ello podemos hacer lo siguiente:
+
+```JS
+
+getRamdomUsers() : Observable<User[]>{
+ return this.http.get('url')
+ .pipe(
+     map((response: any) => response.result as User[])
+  )
+}
+
+```
+
+## Manejo de errores
+
+## Manejo de errores con sentry
+
+Este es un sistema en donde podemos registrar logs del sistema
