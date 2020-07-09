@@ -31,3 +31,93 @@ Performance Budget es una herramienta para colocar minimos de costo para nuestra
 la consecuencia ocurre si nuestra aplicación es grande al tener muchos módulos esta estrategia es ineficiente ya que estamos cargando demasiados datos 
 
 ```
+
+## Implementando una propia estrategia de precarga
+
+Para implementar una propia forma de precarga para eso se puedo agregar una bandera de esta forma:
+
+```JS
+...
+  {
+        path: 'home',
+        loadChildren: () => import('./home/home.module').then(m => m.HomeModule),
+        data: { preload: true }
+      },
+...
+```
+Se crea un servicio en manejar la precarga
+
+```JS
+import { Injectable } from '@angular/core';
+import { PreloadingStrategy, Route } from '@angular/router';
+import { Observable, of } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PreloadService implements PreloadingStrategy {
+
+  preload(route: Route, load: () => Observable<any>): Observable<any> {
+    if (route.data && route.data['preload']) {
+      return load();
+    } else {
+      return of();
+    }
+  }
+}```
+
+Para luego agregar en `app-routing.module.js`
+
+```JS
+@NgModule({
+  imports: [RouterModule.forRoot(routes, {
+    preloadingStrategy: PreloadService
+  })],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+```
+## Implementando QuicklinkStrategy
+
+QuicklinkStrategy detecta los link que estan en el viewport y precarga esos modulos utiliza IntersectionObserver para llevar a cabo su tarea. para eso es necesario instalar el siguiente componente
+
+`npm install gnx-quicklink --save`
+
+Importarlo en app.module y shared.module
+
+```JS
+// app.module.ts y tambien en shared.module.ts
+import { QuicklinkStrategy } from 'ngx-quicklink'
+
+@NgModule({
+    ...
+    imports: [
+        ...
+        QuicklinkModule
+    ]
+})
+
+```
+Implementar la estrategia en el app-routing
+
+```JS
+// app-routing.module.ts 
+import { QuicklinkStrategy } from 'ngx-quicklink'
+
+...
+@NgModule({
+    imports: [RouterModule.forRoot(routes, {
+        enableTRacing: false,
+        preloadingStrategy: QuicklinkStrategy,
+        paramsInheritanceStrategy: 'always'
+    })],
+    exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+```
+
+## Usando Machine Learning para predecir rutas
+
+Las cadenas de Markov permiten visualizar cada una de las probabilidades que se tienen en la navegación de la aplicación. Evalúa la probabilidad que tiene cada una de las vistas de la aplicación frente a un comportamiento previo de los usuarios, generando un modelo de predicción de precarga de módulos, con el fin de mejorar el rendimiento y la experiencia de usuario mientras navega por la aplicación web desarrollada,
