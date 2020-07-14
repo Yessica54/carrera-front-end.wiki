@@ -1,4 +1,4 @@
-##¿Qué es un bundle size? Tree shaking y su importancia
+## ¿Qué es un bundle size? Tree shaking y su importancia
 
 * **Bundle size**: cuanto pesa en bytes la aplicacion
 * **Lazy loading**: fragmentar la aplicacion para cargarlas de a partes
@@ -8,7 +8,7 @@
 
 Se debe instalar la siguiente dependencia `npm i webpack-bundle-analyzer --save-dev` luego se debe generar una version de produccion con el comando ng `build --prod --stats-json` se debe verificar que quede el archivo stast-es2015.json se halla generado en la carpeta dist. se ejecuta el comando `npx webpack-bundle-analyzer dist/aplication/stast-es2015.json` para realizar el análisis, la ejecución nos indicara un puerto en donde podemos ver el análisis
 
-##Moment vs date-fns
+## Moment vs date-fns
 
 Con [bundlephobia.com](https://bundlephobia.com/) podemos comparar librerias y utilizar las más convenientes para el peso de nuestro app con lo consiguiente reduciendo el tiempo de carga de la misma.
 
@@ -152,3 +152,4 @@ export class AppComponet{
    }
 }
 ```
+## Implementando GuessJs
