@@ -120,4 +120,35 @@ export class AppRoutingModule { }
 
 ## Usando Machine Learning para predecir rutas
 
-Las cadenas de Markov permiten visualizar cada una de las probabilidades que se tienen en la navegación de la aplicación. Evalúa la probabilidad que tiene cada una de las vistas de la aplicación frente a un comportamiento previo de los usuarios, generando un modelo de predicción de precarga de módulos, con el fin de mejorar el rendimiento y la experiencia de usuario mientras navega por la aplicación web desarrollada,
+Las cadenas de Markov permiten visualizar cada una de las probabilidades que se tienen en la navegación de la aplicación. Evalúa la probabilidad que tiene cada una de las vistas de la aplicación frente a un comportamiento previo de los usuarios, generando un modelo de predicción de precarga de módulos, con el fin de mejorar el rendimiento y la experiencia de usuario mientras navega por la aplicación web desarrollada. Se puede utilizar la libreria Guess que utiliza datos de google analitys
+
+## Google Analytics y Angular
+
+Nos dan un script que debemos colocar en el archivo index.html Es importante fijarse en la documentación para estos datos ya que van cambiando en el tiempo. dado que angular es una aplicacion de un pagina es necesario agregar una configuración en el app.module.ts para que cuando se cambio de ruta envíe la información necesaria a google, la configuración es la siguiente:
+
+```JS
+...
+import {Route, NavegationEnd} from '@angular/route'
+import {filter} from 'rxjs/operators'
+
+declare var gtap;
+
+...
+
+export class AppComponet{
+
+   constructor(private route: Route){
+      const navEvent$ = this.route.events
+      .pipe(
+         filter(event => event instanceof NavegationEnd)
+       );
+
+       navEvent$.subscribe((event: NavegationEnd)  => {
+          gtag('config', 'UA-323231-1',{
+             page_path: event.urlAftenRedirects
+          })
+       })
+      
+   }
+}
+```
