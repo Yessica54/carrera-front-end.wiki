@@ -152,4 +152,17 @@ export class AppComponet{
    }
 }
 ```
-## Implementando GuessJs
+## Precarga con Services workers
+
+Esto sirve para cachear los archivos estaticos con los Services workers, para agregar Services workers a tu proyecto de angular se correo el comando ` ng add @angular/pwa --project *project-name* ` los pasos a seguir los puedes encontrar en a la [Documentación de Oficial de Angular](https://angular.io/guide/service-worker-getting-started)
+
+## ¿Qué es Server Side Render?
+
+Esto nos ayuda en el SEO, en el performance ya que el renderizador se hace desde el back no al cliente haciendo lo mas rápido la carga 
+
+## Implementando Angular Universal (Server Side Render)
+ 
+Para inciar la implementación de se revisa la [Documentación Oficial de Angular](https://angular.io/guide/universal)
+
+## ¿Qué es el Change Detection?
+
