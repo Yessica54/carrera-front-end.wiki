@@ -57,7 +57,37 @@ Al igual que los caches de los assets en el archivo de configuración ngsw-confi
     }
   ]
 
-## Poniendo tu app en el Homescreen
+## Enviando actualizaciones
+
+Se utiliza la clase https://angular.io/api/service-worker/SwUpdate ejemplo
+
+```js
+  import { SwUpdate } from '@angular/service-worker';
+
+@Component({
+  selector: 'app-root',
+  template: '<router-outlet></router-outlet>',
+  styleUrls: ['./app.component.scss']
+})
+export class AppComponent implements OnInit {
+   constructor(
+    private swUpdate: SwUpdate,
+  ) {
+  }
+  
+  ngOnInit() {
+    this.updatePWA();
+  }
+
+  updatePWA() {
+    this.swUpdate.available
+    .subscribe(value => {
+      console.log('update:', value);
+      window.location.reload();
+    });
+  }
+}
+```
 
 
 
