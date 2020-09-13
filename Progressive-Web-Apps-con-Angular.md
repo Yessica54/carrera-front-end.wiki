@@ -10,3 +10,23 @@ Sitios que cargan dentro de los 5segundos aumentan su objetivo
 
 ## Apps vs Mobile Web
 La mayoría de nuestros usuarios consumen el contenido en mobile, Sin embargo la retención es mayor en Apps
+
+## Características:
+
+* Funciona Offline
+* Speed ( Uso de cache)
+* Push Notifications
+* Web Based
+* Deep Links ( Open App Using link) is easy to use in web, already use url/
+* Small bundle.
+* Easy to release and update.
+* Desktop Icon
+
+## Un service worker
+
+Un service worker es una secuencia de comandos que tu navegador ejecuta en segundo plano, separado de una página web, abriéndoles la puerta a funciones que no necesitan una página web ni interacción de usuario.
+
+## Comando agregar pwa 
+
+`ng add @angular/pwa`
+
