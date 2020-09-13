@@ -30,3 +30,35 @@ Un service worker es una secuencia de comandos que tu navegador ejecuta en segun
 
 `ng add @angular/pwa`
 
+## Pruebas con Lighthouse
+
+Es una herramienta de auditoria para pwa 
+
+## Caché de assets
+
+Para los assest caché hay dos forma de instalacion o actualizacion, esto se hace en el archivo de configuración ngsw-config.json
+* lazy: a medida que el usuario va necesitando lso assest va cargandolos en cache
+* prefetch: Toma todos los archivos assests y lo guarda en cache de una vez.
+
+## Caché de requests
+
+Al igual que los caches de los assets en el archivo de configuración ngsw-config.json, se debe agregar la configuración para para las API, ejemplo de esto:
+
+"dataGroups": [
+    {
+      "name": "api",
+      "urls": ["https://platzi-store.herokuapp.com/**"],
+      "cacheConfig": {
+        "maxSize": 3, --> numeros de request que guarda
+        "maxAge": "5m", --> Timpo de guarda cache
+        "strategy": "freshness",--> freshness: si no puede ir a internet lo trae de cache, performance: si esta en cache lo trae
+        "timeout": "2s" --> tiempo de espera
+      }
+    }
+  ]
+
+## Poniendo tu app en el Homescreen
+
+
+
+ 
