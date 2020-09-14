@@ -225,4 +225,8 @@ Adiccionalmente agregar en angular.json a la compilación en assets
               "src/firebase-messaging-sw.js"
             ],
 ```
+
+## Aplicando Lighthouse Bot a tu proceso de integración continua
+
+Se instala el paquete `npm install -g lighthouse`, para la configuracion basica se ejecuta el comando `lighthouse url`, para la resto de la configuración ver la [documentacion](https://www.npmjs.com/package/lighthouse )
  
