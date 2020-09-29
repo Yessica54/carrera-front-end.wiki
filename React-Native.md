@@ -39,3 +39,8 @@ const App = () => {
 
 export default App;
 ```
+
+### Agregando tabs de navegación
+
+Para agregar los taps de navegacion es necesario correr el siguiente comando `npm install @react-navigation/bottom-tabs`
+
