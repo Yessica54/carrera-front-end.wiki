@@ -44,3 +44,6 @@ export default App;
 
 Para agregar los taps de navegacion es necesario correr el siguiente comando `npm install @react-navigation/bottom-tabs`
 
+### Agregando  librería de storage
+
+Esto se utiliza para guardar datos dentro del storage para ellos en necesario instalar el siguiente paquete `npm install @react-native-community/async-storage`
