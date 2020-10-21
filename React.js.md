@@ -53,5 +53,20 @@ Para identificarlos debes hacerte las siguientes preguntas:
 
 ![](https://static.platzi.com/media/user_upload/ciclo%20de%20vida%20de%20un%20componente-791750ac-295f-4879-a739-851517ba6e88.jpg)
 
+## Props
+
+Props son atributos de nuestro componentes, pueden se parámetros de entrada ejemplo
+
+```
+const {
+            firstName,
+            lastName,
+            avatarUrl,
+            jobTitle,
+            twitter
+            } = this.props;
+
+```
+
 
  
