@@ -68,5 +68,10 @@ const {
 
 ```
 
+## Enlazando eventos
 
- 
+* React dispone de eventos. Cada vez que se recibe información en un input se obtiene un evento onChange y se maneja con un método de la clase this.handleChange
+* Los elementos button también tienen un evento que es onClick.
+* Cuando hay un botón dentro de un formulario, este automáticamente será de tipo submit. Si no queremos que pase así hay dos maneras de evitarlo: especificando que su valor es de tipo button o manejándolo desde el formulario cuando ocurre el evento onSubmit.
+
+ ![](https://i1.wp.com/jdreyespaez.site/wp-content/uploads/2019/12/14-Manejo-de-eventos-onClick-1.png?w=1200&ssl=1)
