@@ -104,4 +104,59 @@ Las aplicaciones que se trabajan en React son llamadas single page apps. Esto es
 * Switch: Dentro de Switch solamente van elementos de Route. Switch se asegura que solamente un Route se renderize.
 * Link: Toma el lugar del elemento <a>, evita que se recargue la página completamente y actualiza la URL.
 
+## División de la aplicación en rutas
+
+Para instalar React Router lo hacemos desde la terminal con npm install react-router-dom. Como es importante usar exactamente la misma versión, del package.json en “dependencies” se quita lo que está delante del 4.
+
+Link internamente tiene un elemento <a> pero va a interceptar el clic para navegar de manera interna sin refrescar toda la página.
+
+Para generar las rutas es necesario crear un componente en donde instanciemos las rutas:
+
+``` JS
+import React from 'react';
+import { BrowserRouter, Switch, Route } from 'react-router-dom';
+import BadgeNew from '../pages/BadgeNew';
+import Badges from '../pages/Badges';
+
+function App(){
+    return (
+        <BrowserRouter>
+            <Switch> // Solo renderiza una ruta
+                <Route exact path="/" component={Badges}/> // Se indica exact para que no haga macht con las las rutas que contengan
+                <Route exact path="/badges/new" component={BadgeNew}/>
+            </Switch>
+        </BrowserRouter>
+    );
+}
+
+export default App;
+
+```
+
+En el index.js debemos renderizar a APP
+``` JS
+
+import React from 'react';
+import ReactDOM from 'react-dom';
+import 'bootstrap/dist/css/bootstrap.css';
+import './global.css';
+import App from './component/App';
+
+const container = document.getElementById('app');
+
+// ReactDOM.render(__qué__, __dónde__);
+ReactDOM.render(<App />, container);
+
+```
+
+Para hacer los link en vez de usar la etiqueta <a> utilizaremos la etiqueta <Link>
+
+``` html
+
+<Link to="/badges/new" className="btn btn-primary">
+    New Badge
+</Link>
+
+```
+
 
