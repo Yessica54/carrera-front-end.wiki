@@ -180,4 +180,12 @@ Cuando React renderiza los componentes decimos que entran en escena, cuando su e
 
 ![Estados](https://www.groloop.com/wp-content/uploads/2019/03/diagrama-ciclo-de-vida.png)
 
+![](https://static.platzi.com/media/user_upload/Captura%20de%20Pantalla%202020-02-18%20a%20la%28s%29%2017.29.21-f1d35094-0161-4c74-8ff8-eb9fc48ec20b.jpg)
 
+## Introducción llamadas a un API
+
+Las llamadas a una API siguen un patrón similar siempre que las hacemos, cada llamada consta de tres estados:
+
+* Loading: cuando la petición se envía y estamos esperando.
+* Error: se debe dejar un mensaje para el usuario para arreglar el error o volver a intentarlo.
+* Data: los datos nos pueden llegar de dos formas, o en error o con los datos requeridos.
