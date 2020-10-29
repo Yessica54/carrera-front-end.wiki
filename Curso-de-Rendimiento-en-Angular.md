@@ -160,9 +160,9 @@ Esto sirve para cachear los archivos estaticos con los Services workers, para ag
 
 Esto nos ayuda en el SEO, en el performance ya que el renderizador se hace desde el back no al cliente haciendo lo mas rápido la carga 
 
-## Implementando Angular Universal (Server Side Render)
+## Implementando Angular Universal (Server Side Render) SSR
  
-Para inciar un SSR es necesario ejecutar el siguiente comando `ng add @nguniversal/express-engine --clientProject [your project name]` la implementación de se revisa la [Documentación Oficial de Angular](https://angular.io/guide/universal)
+Para iniciar un SSR es necesario ejecutar el siguiente comando `ng add @nguniversal/express-engine --clientProject [your project name]` la implementación de se revisa la [Documentación Oficial de Angular](https://angular.io/guide/universal). De igual forma hay que tener cuidado cuando se utilizan las siguientes variables window, document, navigator, or location ya que las aplicaciones desde lado del servidor no pueden hacer refencia a variables del navegador 
 
 
 ## ¿Qué es el Change Detection?
