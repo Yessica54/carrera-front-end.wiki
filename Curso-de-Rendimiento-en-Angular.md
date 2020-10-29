@@ -162,7 +162,8 @@ Esto nos ayuda en el SEO, en el performance ya que el renderizador se hace desde
 
 ## Implementando Angular Universal (Server Side Render)
  
-Para inciar la implementación de se revisa la [Documentación Oficial de Angular](https://angular.io/guide/universal)
+Para inciar un SSR es necesario ejecutar el siguiente comando `ng add @nguniversal/express-engine --clientProject [your project name]` la implementación de se revisa la [Documentación Oficial de Angular](https://angular.io/guide/universal)
+
 
 ## ¿Qué es el Change Detection?
 
