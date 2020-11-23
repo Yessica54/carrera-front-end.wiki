@@ -66,6 +66,17 @@ El funcionamiento de un service worker por defecto toma una lista de assets para
 
 Workbox tiene una característica llamada registerNavigationRoute la cual se encarga de hacer el funcionamiento por defecto de un service worker más aparte si encuentra una url que no conoce va a buscar una url, en este caso index.html y que el se encargue de lo que va a mostrar.
 
+Ejemplo de esto
+
+```import {createHandlerBoundToURL} from 'workbox-precaching';
+import {NavigationRoute, registerRoute} from 'workbox-routing';
+
+// This assumes /app-shell.html has been precached.
+const handler = createHandlerBoundToURL('/app-shell.html');
+const navigationRoute = new NavigationRoute(handler);
+registerRoute(navigationRoute);```
+
+
 Existen diferentes estrategias de carga.
 La primera y fundamental se llama Network Only. Esta se encarga checar si hay conexión a internet, si existe una conexión realiza la petición de información, en caso de no haber conexión se rompe la página.
 
