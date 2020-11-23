@@ -68,13 +68,15 @@ Workbox tiene una característica llamada registerNavigationRoute la cual se enc
 
 Ejemplo de esto
 
-```import {createHandlerBoundToURL} from 'workbox-precaching';
+``` JS
+import {createHandlerBoundToURL} from 'workbox-precaching';
 import {NavigationRoute, registerRoute} from 'workbox-routing';
 
 // This assumes /app-shell.html has been precached.
 const handler = createHandlerBoundToURL('/app-shell.html');
 const navigationRoute = new NavigationRoute(handler);
-registerRoute(navigationRoute);```
+registerRoute(navigationRoute); 
+```
 
 
 Existen diferentes estrategias de carga.
