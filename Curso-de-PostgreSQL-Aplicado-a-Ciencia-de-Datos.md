@@ -38,6 +38,11 @@ En muchas organizaciones va a haber una única persona que se encargue de todo e
 * **Data Science** Entender a la organización e impactarla de forma positiva
 * **ML (Machine Learning)** Técnica para clasificar información o realizar predicciones con datos historicos
 
+## Data science vs. Machine Learning
+
+**ML **es un conjunto de ciencias, estrategias, disciplinas y algoritmos que nos van ayudar a tomar la capacidad de computo de las maquinas para resolver problemas de clasificación, de forma que se haga de forma automática, otro punto es realizar predicciones con base a patrones para generar tendencias acorde al comportamiento historico para predecir el futuro
+
+**Data Science **Conoce a la organización y empresa a detalle para poder hacer algo al respecto. Toma todas las variables de la organización y herramientas disponibles para causar el mejor impacto
 
 
 
