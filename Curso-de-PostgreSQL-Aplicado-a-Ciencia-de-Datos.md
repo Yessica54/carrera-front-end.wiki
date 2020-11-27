@@ -44,6 +44,69 @@ En muchas organizaciones va a haber una única persona que se encargue de todo e
 
 **Data Science **Conoce a la organización y empresa a detalle para poder hacer algo al respecto. Toma todas las variables de la organización y herramientas disponibles para causar el mejor impacto
 
+## PLPGSQL: Stored procedures
+
+Para crearla un procedures de sql
+
+``` sql
+CREATE OR REPLACE PROCEDURE test_drpcreate_procedure()
+LANGUAGE SQL
+AS $$
+	DROP TABLE IF EXISTS aaa;
+	CREATE TABLE aaa (bbb char(5) CONSTRAINT fristkey PRIMARY KEY);
+$$;
+```
+
+Para llamar el procedures 
+
+``` sql
+CALL test_drpcreate_procedure();
+```
+
+
+Para crear una función de postresql 
+
+``` sql
+CREATE OR REPLACE FUNCTION test_dropcreate_function()
+RETURNS VOID 
+LANGUAGE plpgsql
+AS $$
+	BEGIN
+		DROP TABLE IF EXISTS aaa;
+		CREATE TABLE aaa(bbb char(5)CONSTRAINT fristkey PRIMARY KEY, ccc char(5) );
+		DROP TABLE IF EXISTS aaab;
+		CREATE TABLE aaab(bbb char(5)CONSTRAINT secundkey PRIMARY KEY, ccc char(5) );
+	END
+$$;
+
+// llamandola
+
+SELECT test_dropcreate_function();
+```
+
+## PLPGSQL: conteo, registro y triggers
+
+``` sql
+CREATE OR REPLACE FUNCTION duplicate_records()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+	BEGIN
+		INSERT INTO aaab(bbba, ccca)
+		VALUES (NEW.bbb, NEW.ccc);
+		RETURN NEW;
+	END
+$$;
+
+CREATE TRIGGER aaa_changes
+	BEFORE INSERT
+	ON aaa
+	FOR EACH ROW
+	EXECUTE PROCEDURE duplicate_records();
+
+```
+
+## PLPGSQL: Aplicado a data science
 
 
 
