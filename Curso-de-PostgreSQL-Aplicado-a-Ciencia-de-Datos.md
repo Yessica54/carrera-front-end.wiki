@@ -199,3 +199,12 @@ Generalmente se encargan de hacer rankings
 * Permite optimizar algunas consultas al no tener que buscar dentro de toda una tabla sino unicamente en un segmento especifico.
 * El particionado altera la consistencia de la tablas
 > * No existen los indices (llaves primarias) en las particiones, o mejor dicho, estos indices cambian basándose en la partición. e.g Si particionas una tabla por fechas, al buscar un dato especifico el primer criterio de búsqueda será la fecha
+
+## Usando rank y percent rank
+
+DENSE_RANK: Rango por posición en la tabla. -> 
+PERCENT_RANK: Rango por porcentaje
+
+## Visualizando datos con Tableau
+
+Para ver los datos de forma grafica 
