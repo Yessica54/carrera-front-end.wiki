@@ -106,7 +106,96 @@ CREATE TRIGGER aaa_changes
 
 ```
 
-## PLPGSQL: Aplicado a data science
+## Trabajando con objetos
 
+Una caracteristica muy importante de PostgreSQL es su capacidad de trabajar con estructuras JSON.
 
+JSON Texto plano - Es unicamente un string de texto.
+JSON Binary - Es más rápido de procesar ya que se guarda como un archivo binario.
+El uso de objetos nos dará más flexibilidad en el trabajo.
+``` SQL
+-- Inserción de datos
+INSERT INTO  ordenes(info)
+VALUES
+('{"cliente":"Edna Moda", "items":{"producto":"Biberon", "cantidad":3}}'),
+('{"cliente":"Juan Moda", "items":{"producto":"Carro", "cantidad":3}}');
 
+-- Extrae los datos con formato JSON
+SELECT info->'cliente' AS cliente FROM ordenes;
+
+-- Extrae los datos con el tipo de dato asignado por Postgres
+SELECT info->>'cliente' AS cliente FROM ordenes;
+```
+## Agregando objetos
+``` SQL
+SELECT 
+	SUM(
+		-- Cambiando a tipo de dato entero
+		CAST( info -> 'items' ->> 'cantidad' AS INTEGER)
+	),
+	MAX(
+		CAST( info -> 'items' ->> 'cantidad' AS INTEGER)
+	),
+	AVG(
+		CAST( info -> 'items' ->> 'cantidad' AS INTEGER)
+	)
+FROM ordenes;```
+
+## Common table expressions
+
+[https://platzi.com/tutoriales/1780-postgresql-datos/7204-common-table-expressions/](tutorial)
+
+``` SQL
+-- tabla temporal 1
+WITH peliculas_rentadas AS (
+	SELECT pelicula_id, COUNT(fecha_renta) AS rentas_acumuladas
+	FROM inventarios
+	JOIN  rentas
+		ON inventarios.inventario_id = rentas.inventario_id
+	GROUP BY inventarios.pelicula_id
+	ORDER BY rentas_acumuladas DESC
+), 
+
+-- tabla temporal 2
+peliculas_categoria_horror AS (
+	SELECT pelicula_id, nombre
+	FROM peliculas_categorias
+	JOIN categorias 
+		ON peliculas_categorias.categoria_id = categorias.categoria_id
+	WHERE 
+		categorias.nombre = 'Horror'
+)
+
+SELECT 
+	peliculas.titulo,
+	peliculas.clasificacion,
+	peliculas_categoria_horror.nombre AS genero,
+	peliculas_rentadas.rentas_acumuladas AS rentas_acumuladas,
+	precio_renta * (peliculas_rentadas.rentas_acumuladas) AS monto_rentas_acumulado 
+	
+FROM peliculas
+	JOIN peliculas_categoria_horror
+		ON peliculas.pelicula_id = peliculas_categoria_horror.pelicula_id
+	JOIN peliculas_rentadas
+		ON peliculas.pelicula_id = peliculas_rentadas.pelicula_id
+
+WHERE 
+	peliculas.duracion > 100 and peliculas.precio_renta < 1 ;
+
+``` 
+
+## Window functions
+
+Las window function se ocupan para entender la relación que guarda un registro en particular con respecto al resto del dataset, ya sea una tabla, una partición o un query.
+Generalmente se encargan de hacer rankings
+
+## Particiones
+
+**Particionado **- Dividir una tabla en segmentos lógicos. Es una practica común de los manejadores, pero no todos ofrecen la opción para los usuarios de administrar estas particiones. Resulta útil para optimizar las consultas de datos.
+
+**Observaciones**:
+
+* No todas las tablas deben de ser particionadas, vale la pena hacerlo unicamente cuando hay muchos registros.
+* Permite optimizar algunas consultas al no tener que buscar dentro de toda una tabla sino unicamente en un segmento especifico.
+* El particionado altera la consistencia de la tablas
+> * No existen los indices (llaves primarias) en las particiones, o mejor dicho, estos indices cambian basándose en la partición. e.g Si particionas una tabla por fechas, al buscar un dato especifico el primer criterio de búsqueda será la fecha
