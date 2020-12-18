@@ -98,6 +98,59 @@ Ej: Sistemas distribuidos. Microservicios.
 
 ![](https://static.platzi.com/media/user_upload/Matriz%20de%20Tensiones%20de%20Atributos%20de%20Calidad-c7a939b1-c3b9-44bd-b76c-67c75797ed00.jpg)
 
+## Patrones monolíticos vs distribuidos
+
+los Patrones de Arquitectura son decisiones de diseño importantes ya tomadas para generar un esquema, estructura o tipo de comunicación entre componentes.
+
+* Monolíticos: Despliegue de un artefacto que contiene todas las partes de la aplicación.
+* Distribuidos: La aplicación está separada en partes desplegables independientemente.
+* Gran bola de lodo: Una gran bola de mierda…
+
+## Patrón Modelo Vista Controlador
+
+Modelo-vista-controlador (MVC) es un patrón de arquitectura de software, que separa los datos y la lógica de negocio de una aplicación de su representación y el módulo encargado de gestionar los eventos y las comunicaciones.
+Para ello MVC propone la construcción de tres componentes distintos que son el modelo, la vista y el controlador, es decir, por un lado define componentes para la representación de la información, y por otro lado para la interacción del usuario.
+Este patrón de arquitectura de software se basa en las ideas de reutilización de código y la separación de conceptos, características que buscan facilitar la tarea de desarrollo de aplicaciones y su posterior mantenimiento.
+
+![](https://static.platzi.com/media/user_upload/mvc-2ff2700a-073a-4c58-ad1f-a66239c52b92.jpg)
+
+## Patrones: Capas
+
+Al pensar en un sistema en términos de capas, se imaginan los principales subsistemas de software ubicados de la misma forma que las capas de un pastel, donde cada capa descansa sobre la inferior.
+
+A continuación se describen las tres capas principales de un patrón de arquitectura por capas:
+
+1. **Capa de Aplicación**: Referente a la interacción entre el usuario y el software. Puede ser tan simple como un menú basado en líneas de comando o tan complejo como una aplicación basada en formas.
+
+1. **Capa de Lógica de Dominio**: Esta capa contiene la funcionalidad que implementa la aplicación. Involucra cálculos basados en la información dada por el usuario y datos almacenados y validaciones. Controla la ejecución de la capa de acceso a datos y servicios externos.
+
+1. **Capa de Datos**: Esta capa contiene la lógica de comunicación con otros sistemas que llevan a cabo tareas por la aplicación. Generalmente está representada por una base de datos, que es responsable por el almacenamiento persistente de información.
+
+![](https://static.platzi.com/media/user_upload/ejemplo_mvc2-10051baa-8549-4353-9b58-1154225259ef.jpg)
+
+## Patrones: Orientado a eventos / Provisión de eventos.
+
+Los componentes van a publicar eventos a un bus común y esos componentes vas a estar suscritos a ese bus de eventos para recibir y transmitir eventos. En este caso, el bus de eventos es el único medio de comunicación entre componentes. Tendremos productores y consumidores de eventos. En general las arquitecturas orientadas a eventos suelen ser eventualmente consistentes (va a responder hasta que se distribuya en todos los componentes), sin embargo, será difícil testear ya que tendremos que usar sí o sí el bus de eventos y eso lo hace más complejo.
+Hay un concepto llamado EventSourcing esta va a tener guardados eventos que nos importan para entender el estado del sistema y se van a leer secuencialmente. Y esto nos permitirá saber el estado actual del sistema y también en cualquier momento del tiempo (potente para logs de auditoria, incluso recuperarse de ataques). Pero presenta varios desafíos como el consumo de recursos por una acumulación de estados. (Un ejemplo puede ser un registro de transacciones en una cuenta de banco).
+
+## Patrones: Microkernel - Plug-ins
+
+Esta arquitectura esta compuesta por 2 componentes, el sistema core y los modulos plug-in. El core contiene la minima funcionalidad y los módulos plug-in son componentes autónomos e independientes que contienen procesamiento especializado, características adicionales y código personalizado que está diseñado para mejorar o ampliar el sistema central para producir capacidades empresariales adicionales. Generalmente, los módulos plug-in deben ser independientes de otros módulos plug-in, pero ciertamente puede diseñar plug-ins que requieran que otros plug-ins estén presentes. De cualquier manera, es importante mantener la comunicación entre plug-ins a un mínimo para evitar problemas de dependencia.
+
+Cuando leemos esto lo primero que se nos viene a la mente es OSGi, porque este estándar nació para darle soporte a este tipo de arquitecturas y el ejemplo más significativo de esta arquitectura sea eclipse.
+
+![](https://static.platzi.com/media/user_upload/sapr_0301-f2dc703eecebee75afffd41146d2a72e-1a99ed0c-b741-4c08-acb9-7f26af1f0238.jpg)
+
+## Patrones: Comparte-nada
+
+Compartir recursos entre diferentes componentes agrega mucha complejidad a la hora de decidir prioridades o disponibilidad del componente, entonces se busca crear que NO se tenga punto de unión entre componentes. Esta arquitectura es muy potente al procesar la información ya que al separar los componentes se puede enfocar en el fallo por que cada componente hace uso único de los recursos de dicho sistema.
+
+## Patrones: Microservicios
+
+Son Componentes distribuidos donde cada componentes va a exponer una funcionalidad al resto del sistema. de esta forma modularizamos el sistema a traes de estos ser. independientes.
+Los clientes o los mismos servicios consumen estas funcionalidades entre ellos.
+Se debe tener comunicación entre ellos, de forma directa o indirecta (bus de eventos).
+
 
 
 
