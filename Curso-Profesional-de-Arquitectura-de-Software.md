@@ -66,6 +66,38 @@ Ej: Logs de auditoría.
 * **Autenticidad**, Grado en el cual se puede probar que la identidad de un sujeto o recurso es la reclamada.
 Ej: Autenticación de 2 factores. Correo electrónico, número de teléfono. Datos biométricos.
 
+La **Mantenibilidad** es la característica representa el grado de efectividad y eficiencia con la que un producto o sistema puede ser modificado para mejorarlo, corregirlo o adaptarlo a los cambios en el entorno y en los requisitos. Esta característica se compone de las siguientes subcaracterísticas:
+
+* **Modularidad**, Grado en el cual un sistema o programa de computadora se compone de componentes discretos tales que un cambio en un componente tiene un impacto mínimo en otros componentes.
+Ej: Patrones de arquitectura. Sistemas distribuídos.
+
+* **Reusabilidad**, Grado en el cual un activo puede ser utilizado en más de un sistema, o en la construcción de otros activos.
+Ej: Código de código abierto.
+
+* **Analizabilidad**, Grado de efectividad y eficiencia con el cual es posible evaluar el impacto en un producto o sistema de un cambio intencional a una o más de sus partes, o diagnosticar un producto por deficiencias o causas de fallas, o identificar partes a ser modificadas .
+Ej: Conexión entre código y requerimiento (pepinillo)
+
+* **Modificabilidad**, Grado en que un producto o sistema puede ser modificado de manera efectiva y eficiente sin introducir defectos o degradar la calidad del producto existente.
+Ej: Cobertura de código en tests.
+
+* **Testabilidad**, Grado de eficacia y eficiencia con el que se pueden establecer los criterios de prueba para un sistema, producto o componente y se pueden realizar pruebas para determinar si se han cumplido esos criterios.
+Ej: Funciones puras: ayuda efectos secundarios. Principio de responsabilidad única. Buenas prácticas de diseño.
+
+La **Portabilidad** es el grado de eficacia y eficiencia con el que un sistema, producto o componente puede transferirse de un hardware, software u otro entorno operacional o de uso a otro. Esta característica se compone de las siguientes subcaracterísticas:
+
+* **Adaptabilidad**, Grado en el cual un producto o sistema puede ser adaptado efectiva y eficientemente para hardware, software u otros entornos operacionales o de uso diferentes o en evolución.
+Ej: Arquitecturas específicas de dominio. Abstracción y separación.
+
+* **Instalabilidad**, Grado de eficacia y eficiencia con el que un producto o sistema puede instalarse y / o desinstalarse con éxito en un entorno específico.
+Ej: Tiendas de aplicaciones.
+
+* **Reemplazabilidad**, Grado en el cual un producto puede reemplazar otro producto de software especificado para el mismo propósito en el mismo entorno.
+Ej: Sistemas distribuidos. Microservicios.
+
+## Tensiones entre atributos
+
+![](https://static.platzi.com/media/user_upload/Matriz%20de%20Tensiones%20de%20Atributos%20de%20Calidad-c7a939b1-c3b9-44bd-b76c-67c75797ed00.jpg)
+
 
 
 
