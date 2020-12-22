@@ -151,6 +151,22 @@ Son Componentes distribuidos donde cada componentes va a exponer una funcionalid
 Los clientes o los mismos servicios consumen estas funcionalidades entre ellos.
 Se debe tener comunicación entre ellos, de forma directa o indirecta (bus de eventos).
 
+## Patrones: CQRS
+
+**La segregación de responsabilidades de consultas y comandos (CQRS)**, Es un estilo de arquitectura que separa las operaciones de lectura de las operaciones de escritura.
+**Los comandos**, Deberían basarse en tareas, en lugar de centrarse en datos. (“Reservar habitación de hotel” y no “Establecer ReservationStatus en Reservado”). Los comandos se pueden colocar en una cola para un procesamiento asincrónico, en lugar de que se procesen de forma sincrónica.
+**Las consultas**, Nunca modifican la base de datos. Una consulta devuelve un DTO que no encapsula ningún conocimiento del dominio.
+
+## Patrones: Hexagonal - Puertos y adaptadores
+
+Es un estilo de arquitectura que mueve el foco de un programador desde un plano más conceptual hacia la distinción entre el interior y el exterior del software. La parte interior son los casos prácticos y el modelo domain está construido sobre ello. La parte exterior es UI, base de datos, mensajería, etc. La conexión entre el interior y el exterior es mediante puertos, y su implementación equivalente se conocen como adaptadores. Por esta razón, este estilo de arquitectura se conoce habitualmente como Puertos y Adaptadores.
+
+![](https://static.platzi.com/media/user_upload/hexagonal-architecture-bc71a1e6-c2a7-4df4-9b66-d9e8cb5230fb.jpg)
+
+## Patrones: Diseño orientado al dominio
+
+Lo que hacemos es guiar nuestra aplicación y el diseño a través del uso del lenguaje común entre el negocio y el desarrollo. El obtener ese lenguaje del negocio y el poder hacer aplicaciones que estén concentradas en eso mucho más que lo que están concentradas en detalles técnicos. Va más allá de una sola aplicación, nos dice que busquemos modularizar nuestro sistema a través de los bounded context, que tratan de encontrar dónde el lenguaje cambia de sentido.
+
 
 
 
