@@ -167,6 +167,56 @@ Es un estilo de arquitectura que mueve el foco de un programador desde un plano 
 
 Lo que hacemos es guiar nuestra aplicación y el diseño a través del uso del lenguaje común entre el negocio y el desarrollo. El obtener ese lenguaje del negocio y el poder hacer aplicaciones que estén concentradas en eso mucho más que lo que están concentradas en detalles técnicos. Va más allá de una sola aplicación, nos dice que busquemos modularizar nuestro sistema a través de los bounded context, que tratan de encontrar dónde el lenguaje cambia de sentido.
 
+## Herramientas y partes de un diseño: Tipos de conectores
+
+![](https://static.platzi.com/media/user_upload/AmanosdeGigantes-17032b80-6d43-4426-9b2d-4860c7e44374.jpg)
+
+La arquitectura está separada en dos partes fundamentales:
+**Componentes**: Son partes de nuestro sistema que cumplen una función específica
+Estos mismos componentes “modulares” pueden estar formados por más componentes, ya bien objetos o capas, que actuan como subcomponentes en su interior.
+La comunicación existente entre ellos se lleva a cabo por medio de conectores.
+**Conectores**: Estos no están asociados a un dominio específico y son independientes a la hora de su análisis, pudiendo un e-commerce o una red social el mismo tipo de conector.
+
+**Tipos de conectores**:
+
+* **Llamado a procedimiento**: Invocan de un componente a otro componente y esperan una respuesta.
+
+* **Enlace**: Vinculan fuertemente un componente a otro, incluso para la compilación. Visto en lenguajes compilados, y en componentes que forman parte de un monolito
+
+* **Evento**: Permiten a un componente notificar un evento (que algo sucedió), y a otros componentes escuchar y reaccionar ante un evento.
+
+* **Adaptador**: Ayudan a compatibilizar la interfaz de un componente con la de otro componente
+
+* **Acceso a datos**: Nos ayudan a acceder a recursos compartidos de datos, como APIs, sistemas de archivos y bases de datos. Compatibiliza la interfaz del dato con la interfaz que espera el componente que estamos usando.
+
+* **Flujo**: Permite la recolección de datos en un flujo de información continuo por parte de otro componente que tiene intereses en obtener varios o todos los datos del flujo.
+
+* **Arbitraje**: Coordinan los permisos de acceso a un recurso entre componentes y deciden quien se encarga de distribuir dichos comportamientos.
+* Ej: Test A/B, teniendo varios componentes disponibles recibimos un pedido y se decide qué versión enviar para comparar diferentes atributos de calidad.
+
+* **Distribuidor**: Facilita la distribución de un mensaje a varios componentes a través de un solo conector.
+
+## Conectores: Llamado asincrónico / sincrónico. Modelo Cliente servidor.
+
+**Llamado asíncrono**, un componente llama a otro y luego evalúan la respuesta cuándo la necesitan, no espera respuesta para poder continuar.
+
+**Llamado sincrónico**, el emisor espera y no sigue ejecutando hasta que recibe resultado por parte del receptor.
+
+**Cliente / servidor**: La comunicación va a ser siempre del cliente hacia el servidor, la diferencia en este caso con respecto a los llamados síncronos, es que el cliente no sabe exactamente quien es el servidor. Trata de la forma en que están distribuidos los componentes.
+
+## Conectores: Enrutador, difusión
+
+**Enrutador**:
+Facilita la conexión entre un componente que emite un mensaje y un set de componentes que les interesa el mensaje.
+
+**Difusión**:
+Dado un mensaje de un emisor lo difunde a muchos otros de componentes interesados.
+
+##Conectores Pizarra, repositorio, colas, modelo PUBSUB
+
+* **Colas**: Sirve cuando tenemos un productor tiene mas velocidad que un consumidor, para eso se agenda el procesamiento de cada mensaje, por lo que el consumidor va leyendo los mensajes a la velocidad que él se lo permite.
+* **Pizarra/repositorio**: Está orientado a escribir o leer datos de un componente que funciona como base de datos.
+* **Modelo PUBSUB (Publicar-Suscribir)**: Permite mandar mensaje de un componente que publica eventos a otro que se suscriba a esos eventos, sin que estos componentes se conozcan entre sí.
 
 
 
